@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>一階國考訂正</title>
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f6f2;--surface:#ffffff;--border:#ddd9d3;--text:#28251d;--muted:#706d66;--faint:#9b988f;
+  --primary:#01696f;--primary-h:#0c4e54;--primary-hi:#d4eae8;
+  --red:#b72b4e;--red-hi:#f5dde4;
+  --yellow:#c47a00;--yellow-hi:#fdf1d3;
+  --green:#437a22;--green-hi:#d6ebca;
+  --r:.75rem;--rs:.5rem;--rf:9999px;
+  --f:'Satoshi','Inter',sans-serif;
+  --shadow:0 2px 12px rgba(40,37,29,.09);
+}
+[data-theme=dark]{
+  --bg:#151412;--surface:#1c1b19;--border:#363330;--text:#e0ded9;--muted:#9a9790;--faint:#6f6b65;
+  --primary:#4f98a3;--primary-h:#6eabb3;--primary-hi:#253636;
+  --red:#d16383;--red-hi:#4c2d38;
+  --yellow:#fdb84d;--yellow-hi:#4a3a1e;
+  --green:#6daa45;--green-hi:#2f4025;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font:15px/1.6 var(--f);background:var(--bg);color:var(--text)}
+body{padding:1rem;max-width:640px;margin:0 auto;padding-bottom:3rem}
+button,input,select,textarea{font:inherit;color:inherit;background:none}
+button{cursor:pointer}
+
+.hdr{display:flex;justify-content:space-between;align-items:center;padding:1.25rem 0 1rem;gap:.5rem}
+.title{font-size:1.35rem;font-weight:700;letter-spacing:-.03em}
+.sub{font-size:.78rem;color:var(--muted)}
+.hdr-actions{display:flex;gap:.4rem;flex-shrink:0}
+.icon-btn{border:1px solid var(--border);border-radius:var(--rs);padding:.5rem .75rem;font-size:.78rem;background:var(--surface);min-height:40px;color:var(--muted);white-space:nowrap}
+.icon-btn:hover{background:var(--bg)}
+
+.backup-banner{display:none;align-items:center;justify-content:space-between;gap:.6rem;background:var(--yellow-hi);border:1px solid var(--yellow);color:var(--yellow);border-radius:var(--r);padding:.65rem .9rem;margin-bottom:1rem;font-size:.8rem}
+.backup-banner .backup-actions{display:flex;gap:.4rem;flex-shrink:0}
+.backup-banner button{font-size:.75rem;font-weight:700;padding:.3rem .6rem;border-radius:var(--rs);border:1px solid var(--yellow);background:var(--surface);color:var(--yellow)}
+.backup-banner button.primary{background:var(--yellow);color:#fff;border-color:var(--yellow)}
+
+.edit-banner{display:none;align-items:center;justify-content:space-between;gap:.6rem;background:var(--primary-hi);border:1px solid var(--primary);color:var(--primary);border-radius:var(--r);padding:.65rem .9rem;margin-bottom:1rem;font-size:.8rem}
+.edit-banner button{font-size:.75rem;font-weight:700;padding:.3rem .6rem;border-radius:var(--rs);border:1px solid var(--primary);background:var(--surface);color:var(--primary)}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-bottom:1.25rem}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:.75rem;text-align:center}
+.stat-n{font-size:1.5rem;font-weight:700;letter-spacing:-.04em}
+.stat-l{font-size:.7rem;color:var(--muted);margin-top:.1rem}
+
+/* tabs */
+.tabs{display:flex;gap:.4rem;margin-bottom:1.25rem;border-bottom:1px solid var(--border);padding-bottom:.75rem}
+.tab{padding:.5rem .9rem;border-radius:var(--rf);border:1px solid transparent;font-size:.82rem;font-weight:700;color:var(--muted);min-height:38px}
+.tab.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.tab:hover:not(.active){background:var(--bg);border-color:var(--border)}
+.pane{display:none}.pane.active{display:block}
+
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--shadow);padding:1rem;margin-bottom:1rem}
+.field{margin-bottom:.75rem}
+label{display:block;font-size:.78rem;font-weight:700;margin-bottom:.35rem;color:var(--muted)}
+.required-mark{color:var(--red);margin-left:.2rem}
+select,input,textarea{width:100%;border:1px solid var(--border);border-radius:var(--rs);padding:.7rem .85rem;background:var(--bg);min-height:44px;transition:border-color .15s}
+select:focus,input:focus,textarea:focus{outline:2px solid var(--primary);outline-offset:0;border-color:transparent}
+select.error,textarea.error{border-color:var(--red)}
+textarea{min-height:72px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+
+.subj-picker{display:grid;gap:.5rem}
+.subj-group{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center}
+.subj-group-label{font-size:.68rem;color:var(--faint);font-weight:700;letter-spacing:.04em;min-width:56px}
+.subj-chip{border:1px solid var(--border);border-radius:var(--rf);padding:.35rem .7rem;font-size:.78rem;background:var(--bg);min-height:36px;transition:background .12s,border-color .12s,color .12s}
+.subj-chip:hover{background:var(--primary-hi);border-color:var(--primary)}
+.subj-chip.selected{background:var(--primary);color:#fff;border-color:var(--primary)}
+.subj-required-hint{font-size:.72rem;color:var(--red);margin-top:.3rem;display:none}
+.subj-required-hint.show{display:block}
+
+.adv-details{border:1px dashed var(--border);border-radius:var(--rs);padding:.6rem .75rem;margin-bottom:.75rem}
+.adv-details summary{cursor:pointer;font-size:.78rem;font-weight:700;color:var(--primary);list-style:none}
+.adv-details summary::-webkit-details-marker{display:none}
+.adv-details[open] summary{margin-bottom:.65rem}
+.adv-details .field:last-child{margin-bottom:0}
+
+.add-btn{width:100%;padding:.85rem;background:var(--primary);color:#fff;border:none;border-radius:var(--r);font-size:1rem;font-weight:700;margin-top:.25rem;min-height:48px;transition:background .15s}
+.add-btn:hover{background:var(--primary-h)}
+.cancel-edit-btn{display:none;width:100%;padding:.6rem;background:none;color:var(--muted);border:1px solid var(--border);border-radius:var(--r);font-size:.85rem;font-weight:700;margin-top:.5rem;min-height:40px}
+.cancel-edit-btn:hover{background:var(--bg)}
+
+/* section label */
+.section-label{font-size:.7rem;font-weight:700;letter-spacing:.06em;color:var(--faint);text-transform:uppercase;margin:1.25rem 0 .5rem;display:flex;align-items:center;gap:.4rem}
+.due-badge{font-size:.7rem;font-weight:700;padding:.15rem .5rem;border-radius:var(--rf);background:var(--red-hi);color:var(--red)}
+
+/* subject group header (考前大總表) */
+.subj-header{display:flex;justify-content:space-between;align-items:center;padding:.6rem .85rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--rs);margin-bottom:.4rem;cursor:pointer;user-select:none}
+.subj-header:hover{background:var(--bg)}
+.subj-header-left{display:flex;align-items:center;gap:.6rem;font-weight:700;font-size:.88rem}
+.subj-count{font-size:.72rem;font-weight:400;color:var(--muted);background:var(--bg);border:1px solid var(--border);padding:.15rem .55rem;border-radius:var(--rf)}
+.subj-toggle{font-size:.72rem;color:var(--faint);transition:transform .2s}
+.subj-group-body{display:grid;gap:.5rem;margin-bottom:.75rem}
+.subj-group-body.collapsed{display:none}
+
+/* item (考前大總表,全部顯示) */
+.item{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:.9rem 1rem;transition:box-shadow .15s}
+.item-top{display:flex;justify-content:space-between;gap:.5rem;align-items:flex-start;margin-bottom:.45rem}
+.item-subject{display:inline-block;font-size:.7rem;font-weight:700;padding:.22rem .55rem;border-radius:var(--rf);background:var(--primary-hi);color:var(--primary)}
+.item-date{font-size:.7rem;color:var(--faint)}
+.item-reason{font-size:.86rem;color:var(--muted);margin-bottom:.4rem}
+.item-takeaway{font-size:.9rem;font-weight:500}
+.item-orig{margin-top:.6rem;padding-top:.6rem;border-top:1px dashed var(--border)}
+.item-orig summary{cursor:pointer;font-size:.72rem;font-weight:700;color:var(--muted);list-style:none}
+.item-orig summary::-webkit-details-marker{display:none}
+.item-orig-body{margin-top:.5rem;display:grid;gap:.35rem;font-size:.82rem;color:var(--muted)}
+.item-orig-body b{color:var(--text)}
+.item-actions{display:flex;gap:.4rem;margin-top:.65rem;flex-wrap:wrap}
+.btn-sm{border:1px solid var(--border);border-radius:var(--rs);padding:.4rem .8rem;font-size:.75rem;min-height:36px;background:var(--surface);transition:background .12s}
+.btn-sm:hover{background:var(--bg)}
+.btn-red{border-color:var(--red);color:var(--red)}.btn-red:hover{background:var(--red-hi)}
+.btn-yellow{border-color:var(--yellow);color:var(--yellow)}.btn-yellow:hover{background:var(--yellow-hi)}
+.btn-green{border-color:var(--green);color:var(--green)}.btn-green:hover{background:var(--green-hi)}
+.btn-primary{border-color:var(--primary);color:var(--primary)}.btn-primary:hover{background:var(--primary-hi)}
+.del-btn{margin-left:auto;padding:.4rem .65rem;font-size:.7rem;border:1px solid transparent;color:var(--faint);border-radius:var(--rs);background:none;min-height:36px}
+.del-btn:hover{color:var(--red);border-color:var(--red);background:var(--red-hi)}
+
+/* AR stage badge */
+.ar-badge{display:inline-block;font-size:.68rem;font-weight:700;padding:.18rem .5rem;border-radius:var(--rf);background:var(--primary);color:#fff;letter-spacing:.02em}
+.ar-badge.done{background:var(--green)}
+.item-when{font-size:.72rem;color:var(--faint);margin:-.25rem 0 .45rem}
+
+.toast{position:fixed;left:50%;bottom:1.5rem;transform:translateX(-50%) translateY(20px);background:var(--text);color:var(--bg);padding:.65rem 1.15rem;border-radius:var(--rf);font-size:.82rem;font-weight:700;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:80;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+.version-badge{position:fixed;right:.65rem;bottom:.65rem;font-size:.66rem;color:var(--faint);background:var(--surface);border:1px solid var(--border);padding:.22rem .55rem;border-radius:var(--rf);z-index:40;opacity:.65;transition:opacity .15s;cursor:default}
+.version-badge:hover{opacity:1}
+
+/* 主動回想卡片(AR複習) */
+.recall-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:1rem;box-shadow:var(--shadow)}
+.recall-top{display:flex;justify-content:space-between;align-items:flex-start;gap:.5rem;margin-bottom:.5rem}
+.recall-cue-label{font-size:.68rem;color:var(--faint);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.3rem}
+.recall-reason{font-size:.9rem;color:var(--text);margin-bottom:.2rem}
+.recall-topic{font-size:.8rem;color:var(--muted);margin-bottom:.6rem}
+.reveal-btn{width:100%;padding:.7rem;background:var(--bg);border:1px dashed var(--border);border-radius:var(--rs);font-size:.85rem;font-weight:700;color:var(--muted);min-height:44px}
+.reveal-btn:hover{background:var(--primary-hi);border-color:var(--primary);color:var(--primary)}
+.recall-answer{margin-top:.7rem;padding-top:.7rem;border-top:1px dashed var(--border)}
+.recall-answer .item-takeaway{margin-bottom:.75rem}
+.recall-rate{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.recall-rate button{padding:.7rem;border-radius:var(--rs);font-size:.85rem;font-weight:700;min-height:46px;border:1px solid var(--border)}
+.rate-remember{border-color:var(--green);color:var(--green)}.rate-remember:hover{background:var(--green-hi)}
+.rate-forgot{border-color:var(--red);color:var(--red)}.rate-forgot:hover{background:var(--red-hi)}
+.recall-list{display:grid;gap:.75rem}
+
+.empty{text-align:center;padding:2rem 1rem;color:var(--muted);font-size:.88rem;border:1px dashed var(--border);border-radius:var(--r)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+
+@media(max-width:460px){.row2{grid-template-columns:1fr}.recall-rate{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div>
+    <div class="title">一階國考訂正</div>
+    <div class="sub">快速記錄 → Active Recall 複習 → 考前總表</div>
+  </div>
+  <div class="hdr-actions">
+    <button class="icon-btn" id="themeBtn">深色</button>
+    <button class="icon-btn" id="exportBtn">匯出</button>
+    <button class="icon-btn" id="importBtn">匯入</button>
+    <input type="file" id="importFile" accept=".json" class="sr-only"/>
+  </div>
+</div>
+
+<div class="backup-banner" id="backupBanner">
+  <span class="backup-text"></span>
+  <div class="backup-actions">
+    <button class="primary" id="backupExportBtn">立即匯出</button>
+    <button id="backupDismissBtn">稍後</button>
+  </div>
+</div>
+
+<div class="edit-banner" id="editBanner">
+  <span>正在編輯這一題,改完按「儲存修改」</span>
+  <button id="editBannerCancelBtn">取消編輯</button>
+</div>
+
+<div class="stats">
+  <div class="stat"><div class="stat-n" id="sTotal">0</div><div class="stat-l">總題數</div></div>
+  <div class="stat"><div class="stat-n" id="sDue" style="color:var(--red)">0</div><div class="stat-l">待複習</div></div>
+  <div class="stat"><div class="stat-n" id="sDone" style="color:var(--green)">0</div><div class="stat-l">已完成</div></div>
+</div>
+
+<div class="tabs">
+  <button class="tab active" data-tab="add">新增錯題</button>
+  <button class="tab" data-tab="review">AR複習</button>
+  <button class="tab" data-tab="all">考前大總表</button>
+</div>
+
+<!-- 新增錯題 / 編輯錯題 -->
+<div class="pane active" id="pane-add">
+  <div class="card">
+    <div class="field">
+      <label>科別<span class="required-mark">*</span></label>
+      <div class="subj-picker">
+        <div class="subj-group">
+          <span class="subj-group-label">醫學(一)</span>
+          <button type="button" class="subj-chip" data-subj="解剖學">解剖學</button>
+          <button type="button" class="subj-chip" data-subj="組織學">組織學</button>
+          <button type="button" class="subj-chip" data-subj="胚胎學">胚胎學</button>
+          <button type="button" class="subj-chip" data-subj="生理學">生理學</button>
+          <button type="button" class="subj-chip" data-subj="生物化學">生物化學</button>
+        </div>
+        <div class="subj-group">
+          <span class="subj-group-label">醫學(二)</span>
+          <button type="button" class="subj-chip" data-subj="微生物學">微生物學</button>
+          <button type="button" class="subj-chip" data-subj="免疫學">免疫學</button>
+          <button type="button" class="subj-chip" data-subj="寄生蟲學">寄生蟲學</button>
+          <button type="button" class="subj-chip" data-subj="公共衛生">公共衛生</button>
+          <button type="button" class="subj-chip" data-subj="藥理學">藥理學</button>
+          <button type="button" class="subj-chip" data-subj="病理學">病理學</button>
+        </div>
+      </div>
+      <div class="subj-required-hint" id="subjHint">請先選擇科別</div>
+    </div>
+    <div class="field">
+      <label for="fTopic">主題</label>
+      <input id="fTopic" placeholder="例如:補體活化途徑、TCA cycle"/>
+    </div>
+    <div class="field">
+      <label for="fReason">錯誤原因<span class="required-mark">*</span></label>
+      <textarea id="fReason" placeholder="例如:把 Lectin pathway 的啟動物質誤記為 IgM"></textarea>
+    </div>
+    <div class="field">
+      <label for="fTakeaway">一句話記憶點<span class="required-mark">*</span></label>
+      <textarea id="fTakeaway" style="min-height:56px" placeholder="例如:看到 Mannose → 想到 MBL → Lectin pathway"></textarea>
+    </div>
+
+    <details class="adv-details" open>
+      <summary>原始題目資訊(選填,點此收合)</summary>
+      <div class="field">
+        <label for="fQuestion">原始題目</label>
+        <textarea id="fQuestion" placeholder="貼上原始題幹(選填)"></textarea>
+      </div>
+      <div class="field">
+        <label for="fOptions">選項</label>
+        <textarea id="fOptions" placeholder="例如:A. ... B. ... C. ... D. ...(選填)"></textarea>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="fMyAnswer">我的答案</label>
+          <input id="fMyAnswer" placeholder="選填"/>
+        </div>
+        <div class="field">
+          <label for="fCorrectAnswer">正確答案</label>
+          <input id="fCorrectAnswer" placeholder="選填"/>
+        </div>
+      </div>
+    </details>
+
+    <button class="add-btn" id="addBtn">新增錯題</button>
+    <button class="cancel-edit-btn" id="cancelEditBtn">取消編輯</button>
+  </div>
+</div>
+
+<!-- AR複習:主動回想,先蓋答案 -->
+<div class="pane" id="pane-review">
+  <div class="section-label" id="dueLabel">AR複習</div>
+  <div id="dueList" class="recall-list"></div>
+</div>
+
+<!-- 考前大總表:不篩選,全部顯示 -->
+<div class="pane" id="pane-all">
+  <div id="allList"></div>
+</div>
+
+<script>
+const DB_KEY = 'ecw_ar_v1';
+const LAST_EXPORT_KEY = 'ecw_ar_v1_lastExport';
+const THEME_KEY = 'ecw_ar_v1_theme';
+const BACKUP_REMIND_DAYS = 7;
+
+// 版本標示:每次我改這個檔案都會手動更新這兩個值,不是自動產生
+const APP_VERSION = 'v7';
+const APP_UPDATED = '2026-07-18';
+let items = [];
+let selectedSubj = '';
+let editingId = null; // null=新增模式,否則為正在編輯的項目id
+const SUBJECTS = ['解剖學','組織學','胚胎學','生理學','生物化學','微生物學','免疫學','寄生蟲學','公共衛生','藥理學','病理學'];
+const collapseState = {};
+const revealedIds = new Set(); // AR複習畫面暫時的「已翻開答案」狀態,不存檔,每次進分頁重置
+
+// AR 排程:第1天(AR1)、第7天(AR2)、第21天(AR3),皆從新增當天起算
+const AR_INTERVAL_DAYS = {1: 1, 2: 7, 3: 21};
+
+// 用本地時區的年/月/日組字串,不透過 toISOString()(它是UTC,凌晨0-8點在台灣時區會跨日算錯)
+function toLocalDateStr(d){
+  const y = d.getFullYear();
+  const m = String(d.getMonth()+1).padStart(2,'0');
+  const day = String(d.getDate()).padStart(2,'0');
+  return `${y}-${m}-${day}`;
+}
+function parseLocalDate(s){
+  const [y,m,d] = s.split('-').map(Number);
+  return new Date(y, m-1, d); // 用年月日建構,固定解讀成本地時間午夜,避免字串解析成UTC的誤差
+}
+const today = () => toLocalDateStr(new Date());
+const uid = () => (Math.random()*1e17).toString(36);
+const plusDays = n => { const d=new Date(); d.setDate(d.getDate()+n); return toLocalDateStr(d); };
+const dateFrom = (base, n) => { const d=parseLocalDate(base); d.setDate(d.getDate()+n); return toLocalDateStr(d); };
+function load(){ try{ items=JSON.parse(localStorage.getItem(DB_KEY)||'[]'); }catch{ items=[]; } }
+function save(){ localStorage.setItem(DB_KEY,JSON.stringify(items)); }
+
+function nextArDate(createdAt, stage){
+  // stage = 已完成的階段數(0~2),回傳「下一個要觸發的關卡」日期
+  if(stage>=3) return null;
+  return dateFrom(createdAt, AR_INTERVAL_DAYS[stage+1]);
+}
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+function switchTab(tabName){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active', t.dataset.tab===tabName));
+  document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('active', p.id==='pane-'+tabName));
+  if(tabName==='review'){ revealedIds.clear(); renderReview(); }
+  if(tabName==='all') renderAll();
+}
+
+// tabs
+document.querySelectorAll('.tab').forEach(btn=>{
+  btn.addEventListener('click',()=> switchTab(btn.dataset.tab));
+});
+
+// subject chips
+document.querySelectorAll('.subj-chip').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.subj-chip').forEach(b=>b.classList.remove('selected'));
+    btn.classList.add('selected');
+    selectedSubj = btn.dataset.subj;
+    document.getElementById('subjHint').classList.remove('show');
+  });
+});
+
+function renderStats(){
+  const t = today();
+  document.getElementById('sTotal').textContent = items.length;
+  document.getElementById('sDue').textContent = items.filter(i=>i.arStage<3 && i.nextArDate && i.nextArDate<=t).length;
+  document.getElementById('sDone').textContent = items.filter(i=>i.arStage>=3).length;
+}
+
+// ---- 原始題目資訊的共用顯示區塊 ----
+function origBlockHTML(item){
+  const hasOrig = item.origQuestion || item.origOptions || item.myAnswer || item.correctAnswer;
+  if(!hasOrig) return '';
+  const rows = [
+    item.origQuestion ? `<div><b>原始題目</b><br>${item.origQuestion}</div>` : '',
+    item.origOptions ? `<div><b>選項</b><br>${item.origOptions}</div>` : '',
+    item.myAnswer ? `<div><b>我的答案:</b> ${item.myAnswer}</div>` : '',
+    item.correctAnswer ? `<div><b>正確答案:</b> ${item.correctAnswer}</div>` : ''
+  ].join('');
+  return `<details class="item-orig"><summary>+ 原始題目資訊</summary><div class="item-orig-body">${rows}</div></details>`;
+}
+
+// ---- AR複習:主動回想卡片 ----
+function recallCardHTML(item){
+  const stageNum = item.arStage+1; // 目前正在挑戰第幾關
+  const revealed = revealedIds.has(item.id);
+  return `<div class="recall-card">
+    <div class="recall-top">
+      <div>
+        ${item.subject?`<span class="item-subject">${item.subject}</span> `:''}
+        <span class="ar-badge">AR${stageNum}</span>
+      </div>
+    </div>
+    <div class="recall-cue-label">錯誤原因(線索)</div>
+    <div class="recall-reason">❌ ${item.reason}</div>
+    ${item.topic?`<div class="recall-topic">主題:${item.topic}</div>`:''}
+    ${revealed ? `
+      <div class="recall-answer">
+        <div class="item-takeaway">💡 ${item.takeaway}</div>
+        ${origBlockHTML(item)}
+        <div class="recall-rate">
+          <button class="rate-forgot" onclick="rateForgot('${item.id}')">不記得</button>
+          <button class="rate-remember" onclick="rateRemember('${item.id}')">記得</button>
+        </div>
+      </div>
+    ` : `
+      <button class="reveal-btn" onclick="revealCard('${item.id}')">先自己回想一次,再點這裡顯示答案</button>
+    `}
+  </div>`;
+}
+
+window.revealCard = (id) => { revealedIds.add(id); renderReview(); };
+
+// ---- 操作後的即時提示(避免使用者不確定有沒有按成功) ----
+let toastTimer;
+function showToast(msg){
+  let el = document.getElementById('toast');
+  if(!el){ el = document.createElement('div'); el.id = 'toast'; el.className = 'toast'; document.body.appendChild(el); }
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=> el.classList.remove('show'), 1800);
+}
+
+window.rateRemember = (id) => {
+  const i = items.find(x=>x.id===id); if(!i) return;
+  i.arStage += 1;
+  i.nextArDate = nextArDate(i.createdAt, i.arStage);
+  revealedIds.delete(id);
+  save(); renderStats(); renderReview(); renderAll();
+  showToast(i.arStage>=3 ? '✓ 已完成全部階段' : `✓ 進入 AR${i.arStage+1},下次複習 ${i.nextArDate}`);
+};
+
+window.rateForgot = (id) => {
+  const i = items.find(x=>x.id===id); if(!i) return;
+  i.nextArDate = plusDays(1); // 階段不變,明天重來一次
+  revealedIds.delete(id);
+  save(); renderStats(); renderReview(); renderAll();
+  showToast('已記錄,明天再考一次');
+};
+
+function renderReview(){
+  const t = today();
+  const due = items.filter(i=>i.arStage<3 && i.nextArDate && i.nextArDate<=t);
+  const shuffled = shuffle(due); // 刻意打散科別順序,不依科目分組(交錯練習)
+  const dueLabel = document.getElementById('dueLabel');
+  dueLabel.innerHTML = 'AR複習' + (due.length?`<span class="due-badge">${due.length}</span>`:'');
+  const el = document.getElementById('dueList');
+  el.innerHTML = shuffled.length ? shuffled.map(recallCardHTML).join('') : '<div class="empty">今天沒有待複習的題目 👍</div>';
+}
+
+// ---- 考前大總表:不篩選,全部顯示,依科目分組 ----
+function allItemHTML(item){
+  const stageNum = item.arStage+1;
+  const badge = item.arStage>=3 ? `<span class="ar-badge done">已完成</span>` : `<span class="ar-badge">AR${stageNum} 待複習</span>`;
+  const whenLine = item.arStage>=3 ? '已完成,不會再排入 AR複習' : `下次複習日期:${item.nextArDate}`;
+  return `<div class="item">
+    <div class="item-top">
+      <div>
+        ${item.subject?`<span class="item-subject">${item.subject}</span> `:''}
+        <strong style="font-size:.95rem">${item.topic||'(無主題)'}</strong>
+      </div>
+      <div class="item-date">${badge}</div>
+    </div>
+    <div class="item-when">${whenLine}</div>
+    <div class="item-reason">❌ ${item.reason}</div>
+    <div class="item-takeaway">💡 ${item.takeaway}</div>
+    ${origBlockHTML(item)}
+    <div class="item-actions">
+      <button class="btn-sm btn-red" onclick="shift('${item.id}',1)">明天再看</button>
+      <button class="btn-sm btn-yellow" onclick="shift('${item.id}',3)">3 天後</button>
+      <button class="btn-sm btn-green" onclick="master('${item.id}')">✓ 我會了</button>
+      <button class="btn-sm btn-primary" onclick="startEdit('${item.id}')">編輯</button>
+      <button class="del-btn" onclick="del('${item.id}')">刪除</button>
+    </div>
+  </div>`;
+}
+
+function renderAll(){
+  const el = document.getElementById('allList');
+  if(!items.length){ el.innerHTML='<div class="empty">還沒有錯題,從「新增錯題」開始。</div>'; return; }
+
+  const grouped = {};
+  SUBJECTS.forEach(s=>{ grouped[s]=[]; });
+  grouped['其他科'] = [];
+  items.forEach(item=>{
+    const key = SUBJECTS.includes(item.subject) ? item.subject : '其他科';
+    grouped[key].push(item);
+  });
+
+  let html = '';
+  const allKeys = [...SUBJECTS, '其他科'];
+  allKeys.forEach(subj=>{
+    const list = grouped[subj];
+    if(!list.length) return;
+    if(collapseState[subj]===undefined) collapseState[subj]=false;
+    const collapsed = collapseState[subj];
+    html += `<div>
+      <div class="subj-header" onclick="toggleGroup('${subj}')">
+        <div class="subj-header-left">
+          <span>${subj}</span>
+          <span class="subj-count">${list.length} 題</span>
+        </div>
+        <span class="subj-toggle" id="toggle-${subj}" style="transform:rotate(${collapsed?'0':'90'}deg)">▶</span>
+      </div>
+      <div class="subj-group-body${collapsed?' collapsed':''}" id="group-${subj}">
+        ${list.map(allItemHTML).join('')}
+      </div>
+    </div>`;
+  });
+  el.innerHTML = html;
+}
+
+window.toggleGroup = (subj) => {
+  collapseState[subj] = !collapseState[subj];
+  const body = document.getElementById('group-'+subj);
+  const arrow = document.getElementById('toggle-'+subj);
+  if(body) body.classList.toggle('collapsed', collapseState[subj]);
+  if(arrow) arrow.style.transform = collapseState[subj]?'rotate(0deg)':'rotate(90deg)';
+};
+
+// ---- 手動排程按鈕(還原自原作者版本,操作同一套 arStage/nextArDate) ----
+window.shift = (id,n)=>{
+  const i=items.find(x=>x.id===id);
+  if(!i) return;
+  const wasDone = i.arStage>=3; // 之前已標記「已完成」的話,只改日期不會讓它重新排進AR複習(arStage仍是3會被篩掉)
+  if(wasDone) i.arStage = 2; // 手動叫回來複習,退回「還差最後一關」,讓狀態徽章跟AR複習佇列都正確反映
+  i.nextArDate=plusDays(n);
+  save(); renderStats(); renderReview(); renderAll();
+  showToast(wasDone ? `✓ 已重新排入複習,${i.nextArDate} 再挑戰 AR3` : `✓ 已改到 ${i.nextArDate} 再複習`);
+};
+window.master = (id)=>{
+  const i=items.find(x=>x.id===id);
+  if(!i) return;
+  i.arStage=3; i.nextArDate=null;
+  save(); renderStats(); renderReview(); renderAll();
+  showToast('✓ 已標記為已會,退出 AR複習佇列');
+};
+window.del = (id)=>{ if(!confirm('確定刪除?')) return; items=items.filter(x=>x.id!==id); if(editingId===id) exitEditMode(); save(); renderStats(); renderReview(); renderAll(); };
+
+// ---- 編輯既有錯題 ----
+window.startEdit = (id) => {
+  const i = items.find(x=>x.id===id); if(!i) return;
+  editingId = id;
+  switchTab('add');
+  document.querySelectorAll('.subj-chip').forEach(b=>b.classList.toggle('selected', b.dataset.subj===i.subject));
+  selectedSubj = i.subject;
+  document.getElementById('fTopic').value = i.topic||'';
+  document.getElementById('fReason').value = i.reason||'';
+  document.getElementById('fTakeaway').value = i.takeaway||'';
+  document.getElementById('fQuestion').value = i.origQuestion||'';
+  document.getElementById('fOptions').value = i.origOptions||'';
+  document.getElementById('fMyAnswer').value = i.myAnswer||'';
+  document.getElementById('fCorrectAnswer').value = i.correctAnswer||'';
+  if(i.origQuestion||i.origOptions||i.myAnswer||i.correctAnswer){ document.querySelector('.adv-details').open = true; }
+  document.getElementById('addBtn').textContent = '儲存修改';
+  document.getElementById('cancelEditBtn').style.display = 'block';
+  document.getElementById('editBanner').style.display = 'flex';
+};
+
+function exitEditMode(){
+  editingId = null;
+  document.getElementById('addBtn').textContent = '新增錯題';
+  document.getElementById('cancelEditBtn').style.display = 'none';
+  document.getElementById('editBanner').style.display = 'none';
+}
+
+function clearForm(){
+  document.getElementById('fTopic').value='';
+  document.getElementById('fReason').value='';
+  document.getElementById('fTakeaway').value='';
+  document.getElementById('fQuestion').value='';
+  document.getElementById('fOptions').value='';
+  document.getElementById('fMyAnswer').value='';
+  document.getElementById('fCorrectAnswer').value='';
+  document.querySelectorAll('.subj-chip').forEach(b=>b.classList.remove('selected'));
+  selectedSubj='';
+}
+
+document.getElementById('cancelEditBtn').onclick = ()=>{ clearForm(); exitEditMode(); };
+document.getElementById('editBannerCancelBtn').onclick = ()=>{ clearForm(); exitEditMode(); };
+
+document.getElementById('addBtn').onclick = ()=>{
+  let valid = true;
+  if(!selectedSubj){ document.getElementById('subjHint').classList.add('show'); valid=false; }
+  const reason = document.getElementById('fReason').value.trim();
+  const takeaway = document.getElementById('fTakeaway').value.trim();
+  if(!reason){ document.getElementById('fReason').classList.add('error'); valid=false; } else document.getElementById('fReason').classList.remove('error');
+  if(!takeaway){ document.getElementById('fTakeaway').classList.add('error'); valid=false; } else document.getElementById('fTakeaway').classList.remove('error');
+  if(!valid) return;
+
+  const topic = document.getElementById('fTopic').value.trim();
+  const origQuestion = document.getElementById('fQuestion').value.trim();
+  const origOptions = document.getElementById('fOptions').value.trim();
+  const myAnswer = document.getElementById('fMyAnswer').value.trim();
+  const correctAnswer = document.getElementById('fCorrectAnswer').value.trim();
+
+  if(editingId){
+    const i = items.find(x=>x.id===editingId);
+    if(i){
+      Object.assign(i, { subject:selectedSubj, topic, reason, takeaway, origQuestion, origOptions, myAnswer, correctAnswer });
+    }
+    exitEditMode();
+  } else {
+    const createdAt = today();
+    items.unshift({
+      id:uid(), subject:selectedSubj,
+      topic, reason, takeaway,
+      origQuestion, origOptions, myAnswer, correctAnswer,
+      arStage:0,
+      createdAt,
+      nextArDate: nextArDate(createdAt, 0)
+    });
+  }
+  save(); renderStats(); renderReview(); renderAll();
+  clearForm();
+
+  const btn = document.getElementById('addBtn');
+  const original = btn.textContent;
+  btn.textContent='✓ 已儲存!'; btn.style.background='var(--green)';
+  setTimeout(()=>{ btn.textContent = editingId ? '儲存修改' : '新增錯題'; btn.style.background=''; },1500);
+};
+
+function doExport(){
+  const b=new Blob([JSON.stringify(items,null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(b);
+  a.download=`exam1-${today()}.json`; a.click(); URL.revokeObjectURL(a.href);
+  localStorage.setItem(LAST_EXPORT_KEY, today());
+  renderBackupBanner();
+}
+document.getElementById('exportBtn').onclick = doExport;
+document.getElementById('backupExportBtn').onclick = doExport;
+document.getElementById('backupDismissBtn').onclick = ()=>{ document.getElementById('backupBanner').style.display='none'; };
+document.getElementById('importBtn').onclick = ()=>document.getElementById('importFile').click();
+document.getElementById('importFile').onchange = e=>{
+  const f=e.target.files[0]; if(!f) return;
+  const r=new FileReader();
+  r.onload=()=>{
+    let parsed;
+    try{ parsed = JSON.parse(r.result); }catch{ alert('格式錯誤'); return; }
+    if(items.length && !confirm(`匯入會覆蓋目前的 ${items.length} 筆資料(不是合併),確定要繼續嗎?建議先匯出備份。`)) return;
+    items = parsed;
+    save(); renderStats(); renderReview(); renderAll();
+  };
+  r.readAsText(f);
+  e.target.value = ''; // 允許重複匯入同一個檔案時仍會觸發onchange
+};
+
+function renderBackupBanner(){
+  const el = document.getElementById('backupBanner');
+  const last = localStorage.getItem(LAST_EXPORT_KEY);
+  const daysSince = last ? Math.floor((new Date(today()) - new Date(last)) / 86400000) : Infinity;
+  if(items.length && daysSince >= BACKUP_REMIND_DAYS){
+    el.style.display = 'flex';
+    el.querySelector('.backup-text').textContent = isFinite(daysSince)
+      ? `上次匯出備份是 ${daysSince} 天前,建議匯出一份存起來`
+      : '你還沒有匯出備份過,建議先匯出一份存起來';
+  } else {
+    el.style.display = 'none';
+  }
+}
+
+// ---- 深色模式(選擇會記住) ----
+const storedTheme = localStorage.getItem(THEME_KEY);
+let dark = storedTheme ? storedTheme==='dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+function applyTheme(){
+  document.documentElement.setAttribute('data-theme',dark?'dark':'light');
+  document.getElementById('themeBtn').textContent=dark?'淺色':'深色';
+  localStorage.setItem(THEME_KEY, dark?'dark':'light');
+}
+document.getElementById('themeBtn').onclick=()=>{ dark=!dark; applyTheme(); };
+
+// ---- 版本標示 ----
+(function initVersionBadge(){
+  const el = document.createElement('div');
+  el.className = 'version-badge';
+  el.id = 'versionBadge';
+  el.textContent = `${APP_VERSION} · ${APP_UPDATED}`;
+  el.title = `一階國考訂正 ${APP_VERSION},最後更新 ${APP_UPDATED}`;
+  document.body.appendChild(el);
+  console.log(`一階國考訂正 ${APP_VERSION} (${APP_UPDATED})`);
+})();
+
+applyTheme(); load(); renderStats(); renderBackupBanner();
+</script>
+</body>
+</html>
